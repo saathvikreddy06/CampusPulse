@@ -1,168 +1,201 @@
-
 import {
   Box,
+  Divider,
   Drawer,
   List,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Tooltip,
   Typography,
-  Divider,
 } from "@mui/material";
-
 import {
+  Activity,
+  Clock3,
   LayoutDashboard,
   Users,
-  Clock,
-  Activity,
-  GraduationCap,
 } from "lucide-react";
-
 import { NavLink } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 
-const drawerWidth = 250;
+const expandedWidth = 270;
+const compactWidth = 82;
 
 const menuItems = [
-  {
-    title: "Dashboard",
-    path: "/",
-    Icon: LayoutDashboard,
-  },
-  {
-    title: "Priority Queue",
-    path: "/priority",
-    Icon: Clock,
-  },
-  {
-    title: "Student Timeline",
-    path: "/students",
-    Icon: Users,
-  },
-  {
-    title: "Event Simulator",
-    path: "/simulator",
-    Icon: Activity,
-  },
+  { title: "Dashboard", path: "/", Icon: LayoutDashboard },
+  { title: "Priority Queue", path: "/priority", Icon: Clock3 },
+  { title: "Student Timeline", path: "/students", Icon: Users },
+  { title: "Event Simulator", path: "/simulator", Icon: Activity },
 ];
 
-function Sidebar({ mobileOpen = false, onClose = () => {} }) {
-  const drawerContent = (
-    <>
-      {/* Brand */}
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1.5,
-          px: 1.5,
-          mb: 4,
-        }}
-      >
+function Sidebar({ collapsed = false, mobileOpen = false, onClose = () => {} }) {
+  const desktopWidth = collapsed ? compactWidth : expandedWidth;
+
+  const drawerContent = (isCompact) => (
+    <Box
+      component="nav"
+      aria-label="Main navigation"
+      sx={{ display: "flex", flexDirection: "column", height: "100%" }}
+    >
+      {!isCompact && (
         <Box
+          component={NavLink}
+          to="/"
+          aria-label="CampusPulse dashboard"
           sx={{
-            width: 40,
-            height: 40,
-            borderRadius: 2,
-            backgroundColor: "#2563EB",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#FFFFFF",
+            px: 0.5,
+            py: 1.5,
+            mb: 3,
+            borderRadius: 2.5,
+            textDecoration: "none",
+            "&:hover": { bgcolor: "#F8FAFC" },
           }}
         >
-          <GraduationCap size={23} />
+          <BrandLogo width={236} />
         </Box>
+      )}
 
-        <Box>
-          <Typography fontWeight={800} fontSize={19}>
-            CampusPulse
-          </Typography>
-          <Typography fontSize={11} color="text.secondary">
-            Student Success Platform
-          </Typography>
-        </Box>
-      </Box>
+      {!isCompact && (
+        <Typography
+          sx={{
+            px: 1.5,
+            mb: 1,
+            fontSize: 10,
+            fontWeight: 800,
+            color: "#94A3B8",
+            letterSpacing: 1.1,
+          }}
+        >
+          WORKSPACE
+        </Typography>
+      )}
 
-      <Typography
-        sx={{
-          px: 1.5,
-          mb: 1.5,
-          fontSize: 11,
-          fontWeight: 700,
-          color: "#94A3B8",
-          letterSpacing: 1,
-        }}
-      >
-        WORKSPACE
-      </Typography>
-
-      <List sx={{ p: 0 }}>
+      <List sx={{ p: 0, display: "grid", gap: 0.6 }}>
         {menuItems.map(({ title, path, Icon }) => (
-          <ListItemButton
+          <Tooltip
             key={path}
-            component={NavLink}
-            to={path}
-            end={path === "/"}
-            onClick={onClose}
-            sx={{
-              borderRadius: 2,
-              mb: 0.7,
-              py: 1.2,
-              color: "#475569",
-
-              "&.active": {
-                backgroundColor: "#EFF6FF",
-                color: "#2563EB",
-                "& .MuiListItemIcon-root": {
-                  color: "#2563EB",
-                },
-              },
-
-              "&:hover": {
-                backgroundColor: "#F1F5F9",
-              },
-            }}
+            title={isCompact ? title : ""}
+            placement="right"
+            disableHoverListener={!isCompact}
           >
-            <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>
-              <Icon size={19} />
-            </ListItemIcon>
-
-            <ListItemText
-              primary={title}
-              primaryTypographyProps={{
-                fontSize: 13.5,
-                fontWeight: 600,
+            <ListItemButton
+              component={NavLink}
+              to={path}
+              end={path === "/"}
+              onClick={onClose}
+              aria-label={title}
+              sx={{
+                position: "relative",
+                minHeight: 48,
+                px: isCompact ? 0 : 1.5,
+                py: 1.15,
+                justifyContent: isCompact ? "center" : "flex-start",
+                borderRadius: 2,
+                color: "#475569",
+                transition: "background-color 160ms ease, color 160ms ease",
+                "&.active": {
+                  bgcolor: "#EFF6FF",
+                  color: "#1D4ED8",
+                  "& .MuiListItemIcon-root": { color: "#2563EB" },
+                  "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    left: 0,
+                    top: 10,
+                    bottom: 10,
+                    width: 3,
+                    borderRadius: 2,
+                    bgcolor: "#2563EB",
+                  },
+                },
+                "&:hover": { bgcolor: "#F8FAFC" },
               }}
-            />
-          </ListItemButton>
+            >
+              <ListItemIcon
+                sx={{
+                  minWidth: isCompact ? 0 : 40,
+                  justifyContent: "center",
+                  color: "inherit",
+                }}
+              >
+                <Icon size={19} strokeWidth={2} />
+              </ListItemIcon>
+              {!isCompact && (
+                <ListItemText
+                  primary={title}
+                  primaryTypographyProps={{ fontSize: 13.5, fontWeight: 650 }}
+                />
+              )}
+            </ListItemButton>
+          </Tooltip>
         ))}
       </List>
 
       <Box sx={{ flexGrow: 1 }} />
 
-      <Divider sx={{ mb: 2 }} />
-
-      <Box sx={{ px: 1.5, pb: 1 }}>
-        <Typography fontSize={11} color="text.secondary">
-          CAMPUSPULSE
-        </Typography>
-        <Typography fontSize={12} color="text.secondary">
-          Advisor workspace · Demo
-        </Typography>
-      </Box>
-    </>
+      {!isCompact && (
+        <>
+          <Divider sx={{ mb: 1.5 }} />
+          <Box sx={{ px: 1.5, pb: 0.5 }}>
+            <Typography fontSize={11} fontWeight={700} color="#334155">
+              Advisor workspace
+            </Typography>
+            <Typography fontSize={11} color="text.secondary">
+              Demo environment
+            </Typography>
+          </Box>
+        </>
+      )}
+    </Box>
   );
+
   return (
     <>
-      <Drawer variant="permanent" sx={{ display: { xs: "none", md: "block" }, width: drawerWidth, flexShrink: 0, "& .MuiDrawer-paper": { width: drawerWidth, boxSizing: "border-box", borderRight: "1px solid #E2E8F0", backgroundColor: "#FFFFFF", padding: "20px 14px" } }}>
-        {drawerContent}
+      <Drawer
+        variant="permanent"
+        sx={{
+          display: { xs: "none", md: "block" },
+          width: desktopWidth,
+          flexShrink: 0,
+          transition: "width 180ms ease",
+          "& .MuiDrawer-paper": {
+            width: desktopWidth,
+            boxSizing: "border-box",
+            overflowX: "hidden",
+            borderRight: "1px solid #E2E8F0",
+            bgcolor: "#FFFFFF",
+            p: collapsed ? "16px 8px" : "18px 16px",
+            transition: "width 180ms ease",
+          },
+        }}
+      >
+        {drawerContent(collapsed)}
       </Drawer>
-      <Drawer variant="temporary" open={mobileOpen} onClose={onClose} ModalProps={{ keepMounted: true }} sx={{ display: { xs: "block", md: "none" }, "& .MuiDrawer-paper": { width: drawerWidth, boxSizing: "border-box", padding: "20px 14px" } }}>
-        {drawerContent}
+
+      <Drawer
+        variant="temporary"
+        open={mobileOpen}
+        onClose={onClose}
+        ModalProps={{ keepMounted: true }}
+        sx={{
+          display: { xs: "block", md: "none" },
+          "& .MuiDrawer-paper": {
+            width: expandedWidth,
+            maxWidth: "calc(100vw - 48px)",
+            boxSizing: "border-box",
+            p: "18px 16px",
+            borderRight: "1px solid #E2E8F0",
+          },
+        }}
+      >
+        {drawerContent(false)}
       </Drawer>
     </>
   );
 }
 
-export { drawerWidth };
+export { expandedWidth, compactWidth };
 export default Sidebar;
