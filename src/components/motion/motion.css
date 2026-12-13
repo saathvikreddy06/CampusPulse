@@ -1,0 +1,349 @@
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+}
+
+.motion-reveal.is-visible {
+  animation: campus-reveal-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-page {
+  animation: campus-page-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  animation: campus-grid-drift 22s linear infinite;
+}
+
+.motion-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -190px;
+  right: -90px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.23), rgba(20, 184, 166, 0.1) 35%, rgba(37, 99, 235, 0) 70%);
+  pointer-events: none;
+  animation: campus-ambient-drift 8s ease-in-out infinite;
+}
+
+.motion-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -155%;
+  left: -45%;
+  width: 28%;
+  height: 410%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  pointer-events: none;
+  animation: campus-hero-sheen 9s ease-in-out infinite;
+}
+
+.motion-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.motion-status-dot {
+  animation: campus-status-pulse 2.1s ease-out infinite;
+}
+
+.motion-surface {
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms ease, border-color 280ms ease;
+}
+
+.motion-surface:hover {
+  transform: translateY(-5px);
+  border-color: #BFDBFE;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.11), 0 3px 9px rgba(15, 23, 42, 0.04);
+}
+
+.magic-scroll-progress {
+  position: fixed;
+  z-index: 1301;
+  inset: 0 0 auto;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.magic-scroll-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2563EB, #22D3EE, #14B8A6);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.42);
+  transition: transform 90ms linear;
+}
+
+main .MuiCard-root {
+  background-repeat: no-repeat;
+}
+
+@media (hover: hover) {
+  main .MuiCard-root:hover {
+    background-image: radial-gradient(
+      230px circle at var(--magic-pointer-x, 50%) var(--magic-pointer-y, 50%),
+      rgba(37, 99, 235, 0.075),
+      transparent 82%
+    );
+  }
+}
+
+main .MuiButtonBase-root,
+.MuiAppBar-root .MuiButtonBase-root,
+.MuiDialog-root .MuiButtonBase-root,
+nav .MuiListItemButton-root {
+  transition: transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 170ms ease, background-color 170ms ease, color 170ms ease;
+}
+
+main .MuiButtonBase-root:hover,
+.MuiAppBar-root .MuiButtonBase-root:hover,
+.MuiDialog-root .MuiButtonBase-root:hover {
+  transform: translateY(-1px);
+}
+
+main .MuiButtonBase-root:active,
+.MuiAppBar-root .MuiButtonBase-root:active,
+.MuiDialog-root .MuiButtonBase-root:active,
+nav .MuiListItemButton-root:active {
+  transform: scale(0.97);
+}
+
+nav .MuiListItemIcon-root {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), color 180ms ease;
+}
+
+nav .MuiListItemButton-root:hover .MuiListItemIcon-root {
+  transform: translateX(3px) scale(1.08);
+}
+
+main .MuiOutlinedInput-root {
+  transition: box-shadow 180ms ease;
+}
+
+main .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.motion-table-row {
+  animation: campus-row-in 360ms ease both;
+}
+
+.magic-shimmer-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.magic-shimmer-button::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -45%;
+  z-index: 0;
+  width: 35%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  pointer-events: none;
+  animation: campus-button-sheen 5s ease-in-out infinite;
+}
+
+.magic-border-beam {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.magic-border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--magic-beam-angle), transparent 0 78%, #60A5FA 87%, #22D3EE 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: campus-border-beam 6s linear infinite;
+}
+
+@property --magic-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.motion-stagger.is-visible > * {
+  animation: campus-reveal-in 680ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.motion-stagger.is-visible > :nth-child(1) { animation-delay: 80ms; }
+.motion-stagger.is-visible > :nth-child(2) { animation-delay: 180ms; }
+.motion-stagger.is-visible > :nth-child(3) { animation-delay: 280ms; }
+.motion-stagger.is-visible > :nth-child(4) { animation-delay: 380ms; }
+.motion-stagger.is-visible > :nth-child(5) { animation-delay: 480ms; }
+
+.dashboard-card.dashboard-card {
+  border: 1px solid transparent;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 320ms ease, border-color 320ms ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-7px) scale(1.012);
+  border-color: #BFDBFE;
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.dashboard-stat-icon {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease;
+}
+
+.dashboard-card:hover .dashboard-stat-icon {
+  transform: translateY(-3px) rotate(-8deg) scale(1.12);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.12);
+}
+
+.motion-activity-icon {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+a:hover .motion-activity-icon {
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.1);
+}
+
+@keyframes campus-reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes campus-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes campus-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.08);
+  }
+}
+
+@keyframes campus-hero-sheen {
+  0%,
+  68%,
+  100% {
+    left: -45%;
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.72;
+  }
+  90% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+@keyframes campus-grid-drift {
+  to { background-position: 34px 34px, 34px 34px; }
+}
+
+@keyframes campus-button-sheen {
+  0%,
+  62%,
+  100% { left: -45%; opacity: 0; }
+  70% { opacity: 0.9; }
+  86% { left: 120%; opacity: 0; }
+}
+
+@keyframes campus-border-beam {
+  to { --magic-beam-angle: 360deg; }
+}
+
+@keyframes campus-row-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes campus-status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  65%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal,
+  .motion-reveal.is-visible,
+  .motion-stagger.is-visible > *,
+  .motion-page {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .motion-hero::before,
+  .motion-hero::after,
+  .motion-status-dot,
+  .magic-shimmer-button::after {
+    animation: none !important;
+  }
+
+  .magic-border-beam::after,
+  .motion-table-row,
+  .magic-scroll-progress > span {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-surface:hover,
+  .dashboard-card:hover,
+  .dashboard-card:hover .dashboard-stat-icon,
+  a:hover .motion-activity-icon {
+    transform: none;
+    box-shadow: none;
+  }
+}
